@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.thomazperez.workshopmongo.domain.User;
+import com.thomazperez.workshopmongo.dto.UserDTO;
 import com.thomazperez.workshopmongo.repository.UserRepository;
 import com.thomazperez.workshopmongo.services.exception.ObjectNotFoundException;
 
@@ -26,6 +27,14 @@ public class UserService {
   public User findById(String id) {
     Optional<User> obj = userRepository.findById(id);
     return obj.orElseThrow(() -> new ObjectNotFoundException("Objecto não encontrado"));
+  }
+
+  public User insert(User obj) {
+    return userRepository.insert(obj);
+  }
+
+  public User fromDTO(UserDTO objDto) {
+    return new User(objDto.getId(), objDto.getName(), objDto.getEmail());
   }
 
 }
