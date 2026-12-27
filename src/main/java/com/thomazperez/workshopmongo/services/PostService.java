@@ -1,5 +1,6 @@
 package com.thomazperez.workshopmongo.services;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,10 +17,14 @@ import com.thomazperez.workshopmongo.services.exception.ObjectNotFoundException;
 public class PostService {
 
   @Autowired
-  private PostRepository userRepository;
+  private PostRepository postRepository;
 
   public Post findById(String id) {
-    Optional<Post> obj = userRepository.findById(id);
+    Optional<Post> obj = postRepository.findById(id);
     return obj.orElseThrow(() -> new ObjectNotFoundException("Objecto não encontrado"));
+  }
+
+  public List<Post> findByTitle(String text) {
+    return postRepository.findByTitleContainingIgnoreCase(text);
   }
 }
